@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умни Движения - Обучителна Игра</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="/books_1f4da.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- MediaPipe Face Landmarker -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Main Menu (Friv-style) -->
+        <div id="main-menu" class="screen visible">
+            <div class="menu-container">
+                <header class="menu-header">
+                    <h1>Умни Движения</h1>
+                    <p class="subtitle">Избери своята мисия!</p>
+                </header>
+                
+                <div class="game-grid">
+                    <div class="game-card math" data-category="math">
+                        <div class="card-icon">🧮</div>
+                        <div class="card-info">
+                            <h3>Математика</h3>
+                            <p>Решавай задачи бързо!</p>
+                        </div>
+                        <div class="card-badge">НОВО</div>
+                    </div>
+                    
+                    <div class="game-card bg" data-category="bulgarian">
+                        <div class="card-icon">📚</div>
+                        <div class="card-info">
+                            <h3>Български език</h3>
+                            <p>Думи и изречения</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card science" data-category="science">
+                        <div class="card-icon">🌍</div>
+                        <div class="card-info">
+                            <h3>Околен свят</h3>
+                            <p>Опознай природата</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card history" data-category="history">
+                        <div class="card-icon">⚔️</div>
+                        <div class="card-info">
+                            <h3>История</h3>
+                            <p>Велики личности</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Screen (Generic for all games) -->
+        <div id="start-screen" class="screen hidden">
+            <div class="glass-container">
+                <button class="back-btn" id="back-to-menu">⬅ Назад</button>
+                <div id="game-preview-icon" class="preview-icon">🖩</div>
+                <h2 id="selected-game-title">Математика</h2>
+                <p class="subtitle">Отговаряй на въпроси само с движение на главата!</p>
+                <div class="instructions">
+                    <div class="instruction-item">
+                        <span class="icon">⬅️</span>
+                        <span>Наклони главата <strong class="left-color">към лявото рамо</strong> за левия отговор</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="icon">➡️</span>
+                        <span>Наклони главата <strong class="right-color">към дясното рамо</strong> за десния отговор</span>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn">Започни играта</button>
+            </div>
+        </div>
+
+        <!-- Camera Loading Overlay -->
+        <div id="camera-loading" class="overlay hidden">
+            <div class="spinner"></div>
+            <p>Подготвяме камерата...</p>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="top-bar">
+                <button id="quit-btn" class="icon-btn" title="Връщане в менюто">Връщане в менюто 🏠</button>
+                <div id="score-container">Точки: <span id="score">0</span></div>
+                <div id="timer-container">Въпрос <span id="question-count">1</span>/10</div>
+            </div>
+
+            <div id="question-container">
+                <h2 id="question-text">Зареждане на въпрос...</h2>
+            </div>
+
+            <div class="game-core">
+                <div id="answer-left" class="answer-box">
+                    <div class="label">НАЛЯВО</div>
+                    <div class="text" id="text-left">Отговор А</div>
+                    <div class="progress-ring"></div>
+                </div>
+
+                <div id="camera-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="output_canvas"></canvas>
+                    <div id="selection-indicator">
+                        <div id="selection-indicator-dot"></div>
+                    </div>
+                </div>
+
+                <div id="answer-right" class="answer-box">
+                    <div class="label">НАДЯСНО</div>
+                    <div class="text" id="text-right">Отговор Б</div>
+                    <div class="progress-ring"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen hidden">
+            <div class="glass-container">
+                <h1>Браво!</h1>
+                <p>Твоят резултат е:</p>
+                <div id="final-score" class="score-badge">0</div>
+                <p id="result-message">Страхотно се справи!</p>
+                <div id="results-summary" class="summary-container"></div>
+                <div class="result-actions">
+                    <button id="restart-btn" class="primary-btn">🏠 Към менюто</button>
+                    <button id="play-again-btn" class="secondary-btn">🔄 Опитай пак</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
